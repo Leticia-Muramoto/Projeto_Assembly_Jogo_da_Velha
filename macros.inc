@@ -1,0 +1,27 @@
+PUSH_ALL MACRO
+    PUSH AX
+    PUSH BX
+    PUSH CX
+    PUSH DX
+    PUSH SI
+ENDM
+
+POP_ALL MACRO 
+    POP SI
+    POP DX
+    POP CX
+    POP BX
+    POP AX
+ENDM
+
+PULAR_LINHA MACRO 
+    MOV AH,2
+    MOV DL,10
+    INT 21h
+ENDM
+
+LIMPAR_TELA MACRO 
+    MOV AL,03h
+    MOV AH,0h
+    INT 10h
+ENDM 

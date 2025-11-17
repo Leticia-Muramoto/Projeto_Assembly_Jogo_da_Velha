@@ -38,12 +38,15 @@ include macros.inc
 MAIN PROC
     MOV AX, @DATA
     MOV DS, AX
-    MOV ES,AX
 
+    mov ah,2
+    mov dl, "-"
+    int 21h
+   ; LIMPAR_TELA
     CALL EXIBIR_REGRAS
-    CALL IMPRIMIR_TABELA
-    CALL JOGO_LOOP
-    CALL INICIALIZACAO
+    ;CALL IMPRIMIR_TABELA
+    ;CALL JOGO_LOOP
+    ;CALL INICIALIZACAO
 
     MOV AH, 4CH
     INT 21H
@@ -80,3 +83,5 @@ EXIBIR_REGRAS PROC
     MOV AH, 9 
     LEA DX, REGRA5
     INT 21h 
+EXIBIR_REGRAS ENDP
+end main
