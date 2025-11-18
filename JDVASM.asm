@@ -11,6 +11,11 @@ include macros.inc
     REGRA2_COMPUTADOR DB '2. Jogador (X) irá primeiro, seguido pelo computador (O). $'
     REGRA3 DB '3. O objetivo é alinhar três de seus símbolos horizontalmente, verticalmente ou diagonalmente. $'
     REGRA4 DB '4. O jogo termina quando um jogador vence ou todas as posições estão preenchidas, resultando em eCALLmpate. $'
+    REGRA1 DB '1. Jogadores revezarao turnos. $'
+    REGRA2 DB '2. Jogador 1 (X) ira primeiro, seguido pelo jogador 2 (O). $'
+    REGRA2_COMPUTADOR DB '2. Jogador (X) ira primeiro, seguido pelo computador (O). $'
+    REGRA3 DB '3. O objetivo eh alinhar tres de seus simbolos horizontalmente, verticalmente ou diagonalmente. $'
+    REGRA4 DB '4. O jogo termina quando um jogador vence ou todas as posições estao preenchidas, resultando em empate. $'
     REGRA5 DB '5. Boa Sorte! $'
 
 
@@ -40,6 +45,7 @@ MAIN PROC
     MOV DS, AX
     
     ; LIMPAR_TELA
+    ;LIMPAR_TELA
     CALL EXIBIR_REGRAS
     ;CALL IMPRIMIR_TABELA
     ;CALL JOGO_LOOP
@@ -56,26 +62,32 @@ EXIBIR_REGRAS PROC
     MOV AH, 9
     LEA DX, MSG_REGRA
     INT 21h
+    PULAR_LINHA
 
     MOV AH, 9 
     LEA DX, REGRA1
     INT 21h
+    PULAR_LINHA
 
     MOV AH, 9
     LEA DX, REGRA2
     INT 21h
+    PULAR_LINHA
 
     MOV AH, 9 
     LEA DX, REGRA2_COMPUTADOR
     INT 21h 
+    PULAR_LINHA
 
     MOV AH, 9
     LEA DX, REGRA3
     INT 21h
+    PULAR_LINHA
 
     MOV AH, 9
     LEA DX, REGRA4
     INT 21h 
+    PULAR_LINHA
 
     MOV AH, 9 
     LEA DX, REGRA5
