@@ -6,11 +6,6 @@ include macros.inc
 ;---------------Regras do Jogo da Velha---------------
     MSG_REGRA DB 'Regras do Jogo da Velha$'
     MSG_ESCOLHA_MOD DB 'Escolha o modo de jogo (1  - Jogador1 vs Jogador2, 2- Jogador vs Computador): $'
-    REGRA1 DB '1. Jogadores revezarão turnos. $'
-    REGRA2 DB '2. Jogador 1 (X) irá primeiro, seguido pelo jogador 2 (O). $'
-    REGRA2_COMPUTADOR DB '2. Jogador (X) irá primeiro, seguido pelo computador (O). $'
-    REGRA3 DB '3. O objetivo é alinhar três de seus símbolos horizontalmente, verticalmente ou diagonalmente. $'
-    REGRA4 DB '4. O jogo termina quando um jogador vence ou todas as posições estão preenchidas, resultando em eCALLmpate. $'
     REGRA1 DB '1. Jogadores revezarao turnos. $'
     REGRA2 DB '2. Jogador 1 (X) ira primeiro, seguido pelo jogador 2 (O). $'
     REGRA2_COMPUTADOR DB '2. Jogador (X) ira primeiro, seguido pelo computador (O). $'
@@ -44,7 +39,6 @@ MAIN PROC
     MOV AX, @DATA
     MOV DS, AX
     
-    ; LIMPAR_TELA
     ;LIMPAR_TELA
     CALL EXIBIR_REGRAS
     ;CALL IMPRIMIR_TABELA
