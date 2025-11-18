@@ -38,11 +38,8 @@ include macros.inc
 MAIN PROC
     MOV AX, @DATA
     MOV DS, AX
-
-    mov ah,2
-    mov dl, "-"
-    int 21h
-   ; LIMPAR_TELA
+    
+    ; LIMPAR_TELA
     CALL EXIBIR_REGRAS
     ;CALL IMPRIMIR_TABELA
     ;CALL JOGO_LOOP
