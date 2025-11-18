@@ -1,5 +1,6 @@
 title Jogo da Velha - Em Assembly x86
 .MODEL SMALL
+.STACK 500h
 include macros.inc
 .DATA 
 ;---------------Regras do Jogo da Velha---------------
@@ -37,8 +38,9 @@ include macros.inc
 MAIN PROC
     MOV AX, @DATA
     MOV DS, AX
-    
-    ;LIMPAR_TELA
+
+    ; LIMPAR_TELA
+
     CALL EXIBIR_REGRAS
     ;CALL IMPRIMIR_TABELA
     ;CALL JOGO_LOOP
