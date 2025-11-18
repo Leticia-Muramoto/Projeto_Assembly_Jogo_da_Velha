@@ -1,6 +1,5 @@
 title Jogo da Velha - Em Assembly x86
 .MODEL SMALL
-.STACK 500h
 include macros.inc
 .DATA 
 ;---------------Regras do Jogo da Velha---------------
