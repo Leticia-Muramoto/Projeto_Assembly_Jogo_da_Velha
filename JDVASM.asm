@@ -25,16 +25,19 @@ include macros.inc
     MSG_VITORIA_COMPUTADOR DB 'Computador (O) venceu!$'
     MSG_EMPATE DB 'Empate! Ninguem venceu.$'
 
+;------------------String importane usada ao decorrer do programa----------------------
+    PQT DB 'Pressiona qualquer tecla para continuar...$'
+
 ;----------------Modo de Jogo------------------
     MODO_JOGO DB 0 ; Variável para armazenar o modo de jogo
 
-;---------------Tabuleiro Inicial---------------
-    TABULEIRO DB   '   0   1   2'
-                DB '0  _ | _ | _ '
-                DB '  -----------'
-                DB '1  _ | _ | _ '
-                DB '  -----------'
-                DB '2    |   |   '
+;---------------Linhas da Tabela---------------
+    L1 DB ' |   |   $'
+    L2 DB '-------$'
+    N1 DB ' | $'
+
+;-----------------MARCAÇÃO ATUAL-----------------
+    ATUAL DB 88
     
 ;----------------PosiÇões do Tabuleiro----------------
     P1 DB '1$'
@@ -54,12 +57,14 @@ include macros.inc
     JOGADASF DB 0
     DR DB 0
 
+;-------------TENTE NOVAMENTE---------------
+    TENT DB 'Jogar novamente? (s/n): $'
+    INER DB 32, 32, 32, 'Input errado! Pressione qualquer tecla... $'
+
 .CODE
 MAIN PROC
     MOV AX, @DATA
     MOV DS, AX
-
-     ;LIMPAR_TELA
 
     CALL EXIBIR_REGRAS
     CALL INICIALIZACAO
@@ -176,7 +181,20 @@ JOGO:
     MOV FIM, 49
 
 PROX_JOGADA:
-    CALL 
+    CALL TROCA_JOGADOR
+    JMP JOGO
 
+FIM_JOGO:
+    CMP DR, 49
+    JNE MOSTRAR_VENCEDOR
 
+    MOV AH, 9
+    LEA DX, MSG_EMPATE
+    INT 21h
+
+    JMP DENOVO
+
+MOSTRAR_VENCEDOR:
+    MOV AH, 9
+    LEA DX, MSG
 END MAIN 
