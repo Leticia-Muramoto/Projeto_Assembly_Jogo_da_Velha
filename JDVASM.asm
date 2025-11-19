@@ -5,7 +5,7 @@ include macros.inc
 .DATA 
 ;---------------Regras do Jogo da Velha---------------
     MSG_REGRA DB 'Regras do Jogo da Velha$'
-    MSG_ESCOLHA_MOD DB 'Escolha o modo de jogo (1  - Jogador1 vs Jogador2, 2- Jogador vs Computador): $'
+    MSG_ESCOLHA_MOD DB 'Escolha o modo de jogo (0  - Jogador1 vs Jogador2, 1  - Jogador vs Computador): $'
     REGRA1 DB '1. Jogadores revezarao turnos. $'
     REGRA2 DB '2. Jogador 1 (X) ira primeiro, seguido pelo jogador 2 (O). $'
     REGRA2_COMPUTADOR DB '2. Jogador (X) ira primeiro, seguido pelo computador (O). $'
@@ -25,6 +25,9 @@ include macros.inc
     MSG_VITORIA_COMPUTADOR DB 'Computador (O) venceu!$'
     MSG_EMPATE DB 'Empate! Ninguem venceu.$'
 
+;----------------Modo de Jogo------------------
+    MODO_JOGO DB 0 ; Variável para armazenar o modo de jogo
+
 ;---------------Tabuleiro Inicial---------------
     TABULEIRO DB   '   0   1   2'
                 DB '0  _ | _ | _ '
@@ -32,7 +35,24 @@ include macros.inc
                 DB '1  _ | _ | _ '
                 DB '  -----------'
                 DB '2    |   |   '
-    POSICOES DB '00','01','02','10','11','12','20','21','22' ; Representa as posicoes do tabuleiro
+    
+;----------------PosiÇões do Tabuleiro----------------
+    P1 DB '1$'
+    P2 DB '2$'
+    P3 DB '3$'
+    P4 DB '4$'
+    P5 DB '5$'
+    P6 DB '6$'
+    P7 DB '7$'
+    P8 DB '8$'
+    P9 DB '9$'
+
+;----------------Verifica quem ganhou de acordo com as flags ou se empatou------------------
+    JOGADOR DB '$'
+    COMPUTADORV DB '$'
+    JOGADAS DB 0
+    JOGADASF DB 0
+    DR DB 0
 
 .CODE
 MAIN PROC
@@ -42,10 +62,9 @@ MAIN PROC
      ;LIMPAR_TELA
 
     CALL EXIBIR_REGRAS
-    ;CALL IMPRIMIR_TABELA
-    ;CALL JOGO_LOOP
-    ;CALL INICIALIZACAO
-
+    CALL INICIALIZACAO
+    CALL JOGO_LOOP
+    
     MOV AH, 4CH
     INT 21H
 MAIN ENDP
@@ -53,7 +72,7 @@ MAIN ENDP
 EXIBIR_REGRAS PROC
 ;Procedimento para exibir as regras do jogo 
 ;entrada: nenhuma
-;saida: 
+;saida: nenhuma
     MOV AH, 9
     LEA DX, MSG_REGRA
     INT 21h
@@ -87,5 +106,77 @@ EXIBIR_REGRAS PROC
     MOV AH, 9 
     LEA DX, REGRA5
     INT 21h 
+    CALL ESCOLHER_MODO
+    RET
 EXIBIR_REGRAS ENDP
-end main
+
+ESCOLHER_MODO PROC
+    MOV AH, 9
+    LEA DX, MSG_ESCOLHA_MOD
+    INT 21h
+
+LER_MODO:
+    MOV AH, 1
+    INT 21h
+
+    CMP AL, '0'
+    JE JVJ
+
+    CMP AL, '1'
+    JE JVC
+
+    JMP LER_MODO 
+
+JVJ:
+    MOV MODO_JOGO, 0
+    RET
+
+JVC:
+    MOV MODO_JOGO, 1
+    RET
+ESCOLHER_MODO ENDP
+
+INICIALIZACAO PROC
+    LIMPAR_TELA
+    MOV JOGADOR, 50
+    MOV JOGADAS, 0
+    MOV JOGADASF, 0
+    MOV DR, 0
+
+    MOV P1, 49
+    MOV P2, 50
+    MOV P3, 51
+    MOV P4, 52
+    MOV P5, 53
+    MOV P6, 54
+    MOV P7, 55
+    MOV P8, 56
+    MOV P9, 57
+    RET
+INICIALIZACAO ENDP
+
+JOGO_LOOP PROC
+    LIMPAR_TELA
+    CALL IMPRIMIR_TELA
+
+JOGO:
+    MOV AH, 9
+    LEA DX, MSG_INSTRUCOES
+    INT 21h
+
+    LIMPAR_TELA
+    CALL VENCER_COND
+    
+    CMP FIM, 49
+    JE FIM_JOGO
+
+    CMP JOGADAS, 57
+    JNE PROX_JOGADA
+
+    MOV FIM, 49
+
+PROX_JOGADA:
+    CALL 
+
+
+END MAIN 
