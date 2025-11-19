@@ -10,7 +10,7 @@ include macros.inc
     REGRA2 DB '2. Jogador 1 (X) ira primeiro, seguido pelo jogador 2 (O). $'
     REGRA2_COMPUTADOR DB '2. Jogador (X) ira primeiro, seguido pelo computador (O). $'
     REGRA3 DB '3. O objetivo eh alinhar tres de seus simbolos horizontalmente, verticalmente ou diagonalmente. $'
-    REGRA4 DB '4. O jogo termina quando um jogador vence ou todas as posições estao preenchidas, resultando em empate. $'
+    REGRA4 DB '4. O jogo termina quando um jogador vence ou todas as posicoes estao preenchidas, resultando em empate. $'
     REGRA5 DB '5. Boa Sorte! $'
 
 
