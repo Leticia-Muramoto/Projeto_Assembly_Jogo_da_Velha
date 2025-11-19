@@ -66,6 +66,11 @@ MAIN PROC
     MOV AX, @DATA
     MOV DS, AX
 
+<<<<<<< Updated upstream
+=======
+    LIMPAR_TELA
+
+>>>>>>> Stashed changes
     CALL EXIBIR_REGRAS
     CALL INICIALIZACAO
     CALL JOGO_LOOP
@@ -115,6 +120,7 @@ EXIBIR_REGRAS PROC
     RET
 EXIBIR_REGRAS ENDP
 
+<<<<<<< Updated upstream
 ESCOLHER_MODO PROC
     MOV AH, 9
     LEA DX, MSG_ESCOLHA_MOD
@@ -198,3 +204,8 @@ MOSTRAR_VENCEDOR:
     MOV AH, 9
     LEA DX, MSG
 END MAIN 
+=======
+IMPRIMIR_TABELA PROC
+    
+END MAIN
+>>>>>>> Stashed changes
