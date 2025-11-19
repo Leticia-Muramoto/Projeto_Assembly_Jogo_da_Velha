@@ -31,6 +31,9 @@ include macros.inc
 ;----------------Modo de Jogo------------------
     MODO_JOGO DB 0 ; Variável para armazenar o modo de jogo
 
+;----------------Nível de Díficuldade-----------------------
+    Nivel DB ''
+
 ;---------------Linhas da Tabela---------------
     L1 DB ' |   |   $'
     L2 DB '-------$'
@@ -65,6 +68,7 @@ include macros.inc
 MAIN PROC
     MOV AX, @DATA
     MOV DS, AX
+    LIMPAR_TELA
 
 <<<<<<< Updated upstream
 <<<<<<< Updated upstream
