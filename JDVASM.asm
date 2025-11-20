@@ -1,7 +1,8 @@
-TITLE Jogo da Velha - MASM/TASM
+TITLE Jogo da Velha - Em Assembly x86
 .MODEL SMALL
 .STACK 500h
 INCLUDE macros.INC
+
 .DATA
 ;------------------Tabuleiro 3x3 (valores ASCII '1'..'9')------------------
 TABULEIRO    DB '1','2','3','4','5','6','7','8','9'
@@ -10,13 +11,14 @@ TABULEIRO    DB '1','2','3','4','5','6','7','8','9'
 COND_VIT     DB 0,1,2,  3,4,5,  6,7,8,  0,3,6,  1,4,7,  2,5,8,  0,4,8,  2,4,6
 
 ;------------------Mensagens------------------
+MSG_TITLE    DB 'JOGO DA VELHA (ASCII) $'
 MSG_REGRA    DB 'Regras do Jogo da Velha$',13,10,'$'
-MSG_ESCOLHA  DB 'Exitem 2 modos de jogo (1 - Jogador1 vs Jogador2, 2 - Jogador vs Computador): $'
+MSG_ESCOLHA  DB 'Exitem 2 modos: 1-Jogador vs Jogador, 2-Jogador vs Computador$'
 REGRA1       DB '1. Jogadores revezarao turnos.$'
-REGRA2       DB '2. Jogador 1 (X) ira primeiro, seguido pelo jogador 2 (O).$'
-REGRA2_CPU   DB '2. Jogador (X) ira primeiro, seguido pelo computador (O).$'
-REGRA3       DB '3. Objetivo: alinhar tres simbolos (horizontal, vertical ou diagonal).$'
-REGRA4       DB '4. Jogo termina quando alguem vence ou todas posicoes preenchidas (empate).$'
+REGRA2       DB '2. Jogador 1 (X) inicia.$'
+REGRA2_CPU   DB '2. Jogador (X) inicia, depois computador (O).$'
+REGRA3       DB '3. Alinhe tres simbolos horizontal, vertical ou diagonal.$'
+REGRA4       DB '4. Empate se todas posicoes preenchidas.$'
 REGRA5       DB '5. Boa sorte!$'
 
 MODEMSG      DB 'Escolha modo: 1 - 2 jogadores, 2 - vs COMPUTADOR: $'
@@ -42,6 +44,7 @@ DR           DB 0      ; 1 = empate
 MODO         DB 1      ; 1 = 2 players, 2 = vs CPU
 
 .CODE
+
 ; -------------------------
 MAIN PROC
     MOV AX,@DATA
@@ -60,6 +63,11 @@ MAIN ENDP
 ; -------------------------
 EXIBIR_REGRAS PROC
     LIMPAR_TELA
+    ; titulo
+    MOV AH,9
+    LEA DX, MSG_TITLE
+    INT 21h
+    PULAR_LINHA
 
     MOV AH,9
     LEA DX, MSG_REGRA
@@ -112,10 +120,12 @@ SELECIONAR_MODO PROC
     INT 21h
 
 SELECIONAR_LOOP:
+    TECLA
     CMP AL,'1'
     JE SET_MODE_1
     CMP AL,'2'
     JE SET_MODE_2
+
     ; inválido
     MOV AH,9
     LEA DX, MSG_OPCAO
@@ -154,6 +164,8 @@ INICIALIZACAO ENDP
 
 ; -------------------------
 JOGO_LOOP PROC
+    ; desenha pela primeira vez (limpa e mostra)
+    LIMPAR_TELA
     CALL EXIBIR_TABULEIRO
 
 MAIN_LOOP:
@@ -177,6 +189,8 @@ CPU_VEZ:
     JMP APOS_JOGADA
 
 APOS_JOGADA:
+    ; sempre limpar e redesenhar em local fixo para evitar deslocamento
+    LIMPAR_TELA
     CALL EXIBIR_TABULEIRO
 
     ; checar vitória
@@ -286,6 +300,12 @@ EXIBIR_TABULEIRO PROC
     MOV DH,3
     MOV DL,10
     INT 10h
+
+    ; Título (centraliza aproximação)
+    MOV AH,9
+    LEA DX, MSG_TITLE
+    INT 21h
+    PULAR_LINHA
 
     ; linha 1: 0 | 1 | 2
     MOV DL, [TABULEIRO + 0]
@@ -521,13 +541,19 @@ CPU_JOGADA PROC
     ; CL = cpu char, CH = opponent char
     MOV AL, ATUAL
     MOV CL, AL
-    CMP AL, 'X'
-    JE OPP_O
+    ; define oponente em CH
     MOV CH, 'X'
-    JMP CPU_CONT
-OPP_O:
-    MOV CH, 'O'
-CPU_CONT:
+    CMP AL,'X'
+    JE OPP_IS_O
+    MOV CH, 'X'
+    ; se AL == 'X', CH = 'O'
+OPP_IS_O:
+    CMP AL,'X'
+    JE SET_CH_O
+    JMP CPU_CONT2
+SET_CH_O:
+    MOV CH,'O'
+CPU_CONT2:
 
     ; 1) tentar ganhar: simula cada célula vazia
     XOR SI,SI
