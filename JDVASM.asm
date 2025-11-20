@@ -24,6 +24,7 @@ include macros.inc
     MSG_VITORIA_JOGADOR2 DB 'Jogador 2 (O) venceu!$' 
     MSG_VITORIA_COMPUTADOR DB 'Computador (O) venceu!$'
     MSG_EMPATE DB 'Empate! Ninguem venceu.$'
+    MSG_TENTEDENOVO DB 'Digite 0 ou 1:$'
 
 ;------------------String importane usada ao decorrer do programa----------------------
     PQT DB 'Pressiona qualquer tecla para continuar...$'
@@ -81,7 +82,7 @@ MAIN ENDP
 EXIBIR_REGRAS PROC
 ;Procedimento para exibir as regras do jogo 
 ;entrada: nenhuma
-;saida: nenhuma
+;saida: regras do jogo
     MOV AH, 9
     LEA DX, MSG_REGRA
     INT 21h
@@ -134,6 +135,11 @@ LER_MODO:
     CMP AL, '1'
     JE JVC
 
+    PULAR_LINHA
+
+    MOV AH,9 
+    LEA DX,MSG_TENTEDENOVO
+    INT 21h 
     JMP LER_MODO 
 
 JVJ:
@@ -166,7 +172,7 @@ INICIALIZACAO ENDP
 
 JOGO_LOOP PROC
     LIMPAR_TELA
-    CALL IMPRIMIR_TELA
+    ;CALL IMPRIMIR_TELA
 
 JOGO:
     MOV AH, 9
@@ -174,18 +180,18 @@ JOGO:
     INT 21h
 
     LIMPAR_TELA
-    CALL VENCER_COND
+    ;CALL VENCER_COND
     
-    CMP FIM, 49
+    ;CMP FIM, 49
     JE FIM_JOGO
 
     CMP JOGADAS, 57
     JNE PROX_JOGADA
 
-    MOV FIM, 49
+    ;MOV FIM, 49
 
 PROX_JOGADA:
-    CALL TROCA_JOGADOR
+    ;CALL TROCA_JOGADOR
     JMP JOGO
 
 FIM_JOGO:
@@ -196,15 +202,14 @@ FIM_JOGO:
     LEA DX, MSG_EMPATE
     INT 21h
 
-    JMP DENOVO
+   ; JMP DENOVO
 
 MOSTRAR_VENCEDOR:
     MOV AH, 9
-    LEA DX, MSG
+    ;LEA DX, MSG
 
 IMPRIMIR_TABELA PROC
-    
-END MAIN
+
 
 IMPRIMIR_TABELA PROC
     
