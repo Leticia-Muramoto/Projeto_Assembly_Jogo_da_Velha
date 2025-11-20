@@ -13,33 +13,26 @@ include macros.inc
     REGRA4 DB '4. O jogo termina quando um jogador vence ou todas as posicoes estao preenchidas, resultando em empate. $'
     REGRA5 DB '5. Boa Sorte! $'
 
-
 ;---------------Mensagens do Jogo da Velha---------------
     MSG_INSTRUCOES DB 'Digite a posicao que para colocar O e X no tabuleiro:$'
     MSG_VEZ_JOGADOR1 DB 'Vez do Jogador 1 (X): $'
     MSG_VEZ_JOGADOR2 DB 'Vez do Jogador 2 (O): $'
     MSG_VEZ_COMP DB 'Vez do Computador (O): $'
     MSG_POSICAO_INVALIDA DB 'Posicao invalida! Tente novamente.$'
+
+;-----------------------Fim----------------------
     MSG_VITORIA_JOGADOR1 DB 'Jogador 1 (X) venceu!$' 
     MSG_VITORIA_JOGADOR2 DB 'Jogador 2 (O) venceu!$' 
     MSG_VITORIA_COMPUTADOR DB 'Computador (O) venceu!$'
     MSG_EMPATE DB 'Empate! Ninguem venceu.$'
 
-;------------------String importane usada ao decorrer do programa----------------------
-    PQT DB 'Pressiona qualquer tecla para continuar...$'
-    FIM DB 0
-    ENDL DB 13,10,'$'
-
 ;----------------Modo de Jogo------------------
-    MODO_JOGO DB 0 ; Variável para armazenar o modo de jogo
+    MODO_JOGO DB 0 ; Variável para armazenar o modo de jogo - 0 = JvJ, 1 = JvC
 
 ;---------------Linhas da Tabela---------------
     L1 DB '   |   |   $'
     L2 DB '-----------$'
     N1 DB ' | $'
-
-;-----------------MARCAÇÃO ATUAL-----------------
-    ATUAL DB 88
     
 ;----------------PosiÇões do Tabuleiro----------------
     P1 DB '1$'
@@ -52,9 +45,18 @@ include macros.inc
     P8 DB '8$'
     P9 DB '9$'
 
+;---------------Verifica as Flags para ver o resultado de jogo---------------
+    JOGADOR DB 50, '$'
+    JOGADAS DB 0
+    DONE DB 0
+    DR DB 0
+
 ;-------------TENTE NOVAMENTE---------------
     TENT DB 'Jogar novamente? (s/n): $'
     INER DB 32, 32, 32, 'Input errado! Pressione qualquer tecla... $'
+
+;--------------ENDL--------------
+    ENDL DB 10,13, '$'
 
 .CODE
 MAIN PROC
@@ -63,11 +65,10 @@ MAIN PROC
 
 
     LIMPAR_TELA
-
     CALL EXIBIR_REGRAS
-    ;CALL INICIALIZACAO
-    ;CALL JOGO_LOOP
-    
+    CALL INICIALIZACAO
+    CALL JOGO_LOOP
+
     MOV AH, 4CH
     INT 21H
 MAIN ENDP
@@ -76,6 +77,12 @@ EXIBIR_REGRAS PROC
 ;Procedimento para exibir as regras do jogo 
 ;entrada: nenhuma
 ;saida: nenhuma
+    MOV AH, 02H
+    MOV BH, 0
+    MOV DH, 6
+    MOV DL, 7
+    INT 10H
+
     MOV AH, 9
     LEA DX, MSG_REGRA
     INT 21h
@@ -109,7 +116,95 @@ EXIBIR_REGRAS PROC
     MOV AH, 9 
     LEA DX, REGRA5
     INT 21h 
+    CALL ESCOLHER_MODO
+    ESPERAR_TECLA
     RET
 EXIBIR_REGRAS ENDP
 
+ESCOLHER_MODO PROC
+    MOV AH, 9
+    LEA DX, MSG_ESCOLHA_MOD
+    INT 21h
+
+LER_MODO:
+    MOV AH, 1
+    INT 21h
+
+    CMP AL, '0'
+    JE JVJ
+
+    CMP AL, '1'
+    JE JVC
+
+    JMP LER_MODO 
+
+JVJ:
+    MOV MODO_JOGO, 0
+    RET
+
+JVC:
+    MOV MODO_JOGO, 1
+    RET
+ESCOLHER_MODO ENDP
+
+INICIALIZACAO PROC
+    LIMPAR_TELA
+    MOV JOGADOR, 50
+    MOV JOGADAS, 0
+    MOV DONE, 0
+    MOV DR, 0
+
+    MOV P1, '1'
+    MOV P2, '2'
+    MOV P3, '3'
+    MOV P4, '4'
+    MOV P5, '5'
+    MOV P6, '6'
+    MOV P7, '7'
+    MOV P8, '8'
+    MOV P9, '9'
+    RET
+INICIALIZACAO ENDP
+
+JOGO_LOOP PROC
+    LIMPAR_TELA
+    CALL EXIBIR_TABELA
+
+JOGO:
+    MOV AH, 9
+    LEA DX, MSG_INSTRUCOES
+    INT 21h
+
+    CALL VALIDA_JOGADA
+    LIMPA_TELA
+    CALL EXIBIR_TABELA
+    CALL VENCER_COND
+    
+    CMP FIM, 49
+    JE FIM_JOGO
+
+    CMP JOGADAS, 57
+    JNE PROX_JOGADA
+
+    MOV DONE, 49
+
+PROX_JOGADA:
+    CALL TROCA_JOGADOR
+    JMP JOGO
+
+FIM_JOGO:
+    CMP DR, 49
+    JNE MOSTRAR_VENCEDOR
+
+    MOV AH, 9
+    LEA DX, MSG_EMPATE
+    INT 21h
+
+    JMP DENOVO
+
+MOSTRAR_VENCEDOR:
+    MOV 
+
+IMPRIMIR_TABELA PROC
+    
 END MAIN
