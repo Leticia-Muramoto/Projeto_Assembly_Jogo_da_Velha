@@ -52,13 +52,6 @@ include macros.inc
     P8 DB '8$'
     P9 DB '9$'
 
-;----------------Verifica quem ganhou de acordo com as flags ou se empatou------------------
-    JOGADOR DB '$'
-    COMPUTADORV DB '$'
-    JOGADAS DB 0
-    JOGADASF DB 0
-    DR DB 0
-
 ;-------------TENTE NOVAMENTE---------------
     TENT DB 'Jogar novamente? (s/n): $'
     INER DB 32, 32, 32, 'Input errado! Pressione qualquer tecla... $'
@@ -72,8 +65,8 @@ MAIN PROC
     LIMPAR_TELA
 
     CALL EXIBIR_REGRAS
-    CALL INICIALIZACAO
-    CALL JOGO_LOOP
+    ;CALL INICIALIZACAO
+    ;CALL JOGO_LOOP
     
     MOV AH, 4CH
     INT 21H
@@ -116,210 +109,7 @@ EXIBIR_REGRAS PROC
     MOV AH, 9 
     LEA DX, REGRA5
     INT 21h 
-    CALL ESCOLHER_MODO
     RET
 EXIBIR_REGRAS ENDP
 
-ESCOLHER_MODO PROC
-    MOV AH, 9
-    LEA DX, MSG_ESCOLHA_MOD
-    INT 21h
-
-LER_MODO:
-    MOV AH, 1
-    INT 21h
-
-    CMP AL, '0'
-    JE JVJ
-
-    CMP AL, '1'
-    JE JVC
-
-    JMP LER_MODO 
-
-JVJ:
-    MOV MODO_JOGO, 0
-    RET
-
-JVC:
-    MOV MODO_JOGO, 1
-    RET
-ESCOLHER_MODO ENDP
-
-INICIALIZACAO PROC
-    LIMPAR_TELA
-    MOV JOGADOR, 50
-    MOV JOGADAS, 0
-    MOV JOGADASF, 0
-    MOV DR, 0
-    MOV FIM, 0
-
-    MOV P1, '1'
-    MOV P2, '2'
-    MOV P3, '3'
-    MOV P4, '4'
-    MOV P5, '5'
-    MOV P6, '6'
-    MOV P7, '7'
-    MOV P8, '8'
-    MOV P9, '9'
-    RET
-INICIALIZACAO ENDP
-
-JOGO_LOOP PROC
-    LIMPAR_TELA
-    ;CALL IMPRIMIR_TELA
-
-JOGO:
-
-    MOV AH, 9
-    LEA DX, MSG_INSTRUCOES
-    INT 21h
-
-    LIMPAR_TELA
-    ; Verifica as condições de fim de jogo
-    ;CALL VENCER_COND
-    
-    CMP FIM, 49
-    JE FIM_JOGO
-
-    CMP JOGADAS, 57
-    JNE PROX_JOGADA
-
-    MOV FIM, 49
-
-PROX_JOGADA:
-    ;CALL TROCA_JOGADOR
-    JMP JOGO
-
-FIM_JOGO:
-    CMP DR, 49
-    JNE MOSTRAR_VENCEDOR
-
-    MOV AH, 9
-    LEA DX, MSG_EMPATE
-    INT 21h
-
-    JMP FIM_JOGO
-MOSTRAR_VENCEDOR:
-    MOV AH, 9
-    LEA DX, MSG_VEZ_JOGADOR1
-JOGO_LOOP ENDP
-
-IMPRIMIR_TABELA PROC
-; Posiciona o cursor 
-    MOV AH, 02h
-    MOV BH, 0
-    MOV DH, 3
-    MOV DL, 5
-    INT 10h
-
-; Linha 1 - Posições 1, 2, 3
-    MOV DL, P1
-    MOV AH, 2
-    INT 21h
-
-    MOV AH, 9
-    LEA DX, N1
-    INT 21h
-
-    MOV DL, P2
-    MOV AH, 2
-    INT 21h
-
-    MOV AH, 9
-    LEA DX, N1
-    INT 21h
-
-    MOV DL, P3
-    MOV AH, 2
-    INT 21h
-
-;Linha divisória 1
-    MOV AH, 02h
-    MOV BH, 0
-    MOV DH, 4
-    MOV DL, 5
-    INT 10h
-
-    MOV AH, 9
-    LEA DX, L2
-    INT 21h
-    MOV BH, 0
-    MOV DH, 5
-    MOV DL, 5
-    INT 10h
-
-    MOV DL, P4
-    MOV AH, 2
-    INT 21h
-
-    MOV AH, 9
-    LEA DX, N1
-    INT 21h
-
-    MOV DL, P5
-    MOV AH, 2
-    INT 21h
-
-    MOV AH, 9
-    LEA DX, N1
-    INT 21h
-
-    MOV DL, P6
-    MOV AH, 2
-    INT 21h
-
-; Linha divisória 2
-    MOV AH, 02h
-    MOV BH, 0
-    MOV DH, 6
-    MOV DL, 5
-    INT 10h
-
-    MOV AH, 9
-    LEA DX, L2
-    INT 21h
-
-; Linha 3 - Posições 7, 8, 9
-    MOV AH, 02h
-    MOV BH, 0
-    MOV DH, 7
-    MOV DL, 5
-    INT 10h
-
-    MOV DL, P7
-    MOV AH, 2
-    INT 21h
-
-    MOV AH, 9
-    LEA DX, N1
-    INT 21h
-
-    MOV DL, P8
-    MOV AH, 2
-    INT 21h
-
-    MOV AH, 9
-    LEA DX, N1
-    INT 21h
-
-    MOV DL, P9
-    MOV AH, 2
-    INT 21h
-
-; Pula linha final
-    MOV AH, 02h
-    MOV BH, 0
-    MOV DH, 8
-    MOV DL, 5
-    INT 10h
-
-    MOV AH, 9
-    LEA DX, ENDL
-    INT 21h
-; Linha 2 - Posições 4, 5, 6
-    MOV AH, 02h
-    RET
-IMPRIMIR_TABELA ENDP
 END MAIN
