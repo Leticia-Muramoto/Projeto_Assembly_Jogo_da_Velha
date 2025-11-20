@@ -28,6 +28,7 @@ include macros.inc
 ;------------------String importane usada ao decorrer do programa----------------------
     PQT DB 'Pressiona qualquer tecla para continuar...$'
     FIM DB 0
+    ENDL DB 13,10,'$'
 
 ;----------------Modo de Jogo------------------
     MODO_JOGO DB 0 ; Variável para armazenar o modo de jogo
@@ -151,6 +152,7 @@ INICIALIZACAO PROC
     MOV JOGADAS, 0
     MOV JOGADASF, 0
     MOV DR, 0
+    MOV FIM, 0
 
     MOV P1, '1'
     MOV P2, '2'
@@ -166,15 +168,17 @@ INICIALIZACAO ENDP
 
 JOGO_LOOP PROC
     LIMPAR_TELA
-    CALL IMPRIMIR_TELA
+    ;CALL IMPRIMIR_TELA
 
 JOGO:
+
     MOV AH, 9
     LEA DX, MSG_INSTRUCOES
     INT 21h
 
     LIMPAR_TELA
-    CALL VENCER_COND
+    ; Verifica as condições de fim de jogo
+    ;CALL VENCER_COND
     
     CMP FIM, 49
     JE FIM_JOGO
@@ -185,7 +189,7 @@ JOGO:
     MOV FIM, 49
 
 PROX_JOGADA:
-    CALL TROCA_JOGADOR
+    ;CALL TROCA_JOGADOR
     JMP JOGO
 
 FIM_JOGO:
@@ -196,11 +200,10 @@ FIM_JOGO:
     LEA DX, MSG_EMPATE
     INT 21h
 
-    JMP DENOVO
-
+    JMP FIM_JOGO
 MOSTRAR_VENCEDOR:
     MOV AH, 9
-    LEA DX, MSG
+    LEA DX, MSG_VEZ_JOGADOR1
 JOGO_LOOP ENDP
 
 IMPRIMIR_TABELA PROC
@@ -209,7 +212,7 @@ IMPRIMIR_TABELA PROC
     MOV BH, 0
     MOV DH, 3
     MOV DL, 5
-    INT 21h
+    INT 10h
 
 ; Linha 1 - Posições 1, 2, 3
     MOV DL, P1
@@ -223,5 +226,100 @@ IMPRIMIR_TABELA PROC
     MOV DL, P2
     MOV AH, 2
     INT 21h
+
+    MOV AH, 9
+    LEA DX, N1
+    INT 21h
+
+    MOV DL, P3
+    MOV AH, 2
+    INT 21h
+
+;Linha divisória 1
+    MOV AH, 02h
+    MOV BH, 0
+    MOV DH, 4
+    MOV DL, 5
+    INT 10h
+
+    MOV AH, 9
+    LEA DX, L2
+    INT 21h
+    MOV BH, 0
+    MOV DH, 5
+    MOV DL, 5
+    INT 10h
+
+    MOV DL, P4
+    MOV AH, 2
+    INT 21h
+
+    MOV AH, 9
+    LEA DX, N1
+    INT 21h
+
+    MOV DL, P5
+    MOV AH, 2
+    INT 21h
+
+    MOV AH, 9
+    LEA DX, N1
+    INT 21h
+
+    MOV DL, P6
+    MOV AH, 2
+    INT 21h
+
+; Linha divisória 2
+    MOV AH, 02h
+    MOV BH, 0
+    MOV DH, 6
+    MOV DL, 5
+    INT 10h
+
+    MOV AH, 9
+    LEA DX, L2
+    INT 21h
+
+; Linha 3 - Posições 7, 8, 9
+    MOV AH, 02h
+    MOV BH, 0
+    MOV DH, 7
+    MOV DL, 5
+    INT 10h
+
+    MOV DL, P7
+    MOV AH, 2
+    INT 21h
+
+    MOV AH, 9
+    LEA DX, N1
+    INT 21h
+
+    MOV DL, P8
+    MOV AH, 2
+    INT 21h
+
+    MOV AH, 9
+    LEA DX, N1
+    INT 21h
+
+    MOV DL, P9
+    MOV AH, 2
+    INT 21h
+
+; Pula linha final
+    MOV AH, 02h
+    MOV BH, 0
+    MOV DH, 8
+    MOV DL, 5
+    INT 10h
+
+    MOV AH, 9
+    LEA DX, ENDL
+    INT 21h
+; Linha 2 - Posições 4, 5, 6
+    MOV AH, 02h
+    RET
 IMPRIMIR_TABELA ENDP
 END MAIN
