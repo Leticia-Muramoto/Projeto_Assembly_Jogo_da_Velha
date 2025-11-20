@@ -25,6 +25,7 @@ include macros.inc
     MSG_VITORIA_JOGADOR2 DB 'Jogador 2 (O) venceu!$' 
     MSG_VITORIA_COMPUTADOR DB 'Computador (O) venceu!$'
     MSG_EMPATE DB 'Empate! Ninguem venceu.$'
+    MSG_TENTEDENOVO DB 'Digite 0 ou 1:$'
 
 ;----------------Modo de Jogo------------------
     MODO_JOGO DB 0 ; Variável para armazenar o modo de jogo - 0 = JvJ, 1 = JvC
@@ -136,6 +137,11 @@ LER_MODO:
     CMP AL, '1'
     JE JVC
 
+    PULAR_LINHA
+
+    MOV AH,9 
+    LEA DX,MSG_TENTEDENOVO
+    INT 21h 
     JMP LER_MODO 
 
 JVJ:
@@ -168,7 +174,7 @@ INICIALIZACAO ENDP
 
 JOGO_LOOP PROC
     LIMPAR_TELA
-    CALL EXIBIR_TABELA
+    CALL EXIBIR_TABULEIRO
 
 JOGO:
     MOV AH, 9
@@ -177,7 +183,7 @@ JOGO:
 
     CALL VALIDA_JOGADA
     LIMPA_TELA
-    CALL EXIBIR_TABELA
+    CALL EXIBIR_TABULEIRO
     CALL VENCER_COND
     
     CMP FIM, 49
@@ -203,8 +209,130 @@ FIM_JOGO:
     JMP DENOVO
 
 MOSTRAR_VENCEDOR:
-    MOV 
+    MOV AH, 9
+    LEA DX, MSG_VITORIA_JOGADOR1
+    INT 21h
 
-IMPRIMIR_TABELA PROC
+    MOV AH,9
+    LEA DX, MSG_VITORIA_JOGADOR2
+    INT 21h
+
+    MOV AH, 9
+    LEA DX, MSG_VITORIA_COMPUTADOR
+    INT 21h
+
+TROCA_JOGADOR:
+    MOV AH, 9
+    LEA DX, TENT
+    INT 21h
+
+    TECLA
+
+    CMP AL, 'n'
+    JE SAI_JOGO
+
+    CMP AL, 'N'
+    JE SAI_JOGO
+
+    CMP AL, 's'
+    JE REINICIA
+
+    CMP AL, 'S'
+    JE REINICIA
+
+    JMP DENOVO
+
+REINICIA:
+    CALL INICIALIZACAO
+    CALL JOGO_LOOP
+
+SAI_JOGO:
+    RET
+JOGO_LOOP ENDP
+
+VALIDA_JOGADA PROC
+    MOV AH, 1
+    INT 21h
+
+    MOV AH, 0
+    MOV DH, 32
+    CMP AL, '1'
+    JB INPUT
+    CMP AL, '9'
+    JA INPUT
+
+    MOV DH, AL
+    CALL POSICAO_VAZIA
+
+    CMP AL,'0'
+    JE INPUT_PROC
+    RET
+
+INPUT_PROC:
+    MOV AH, 9
+    LEA DX, MSG_POSICAO_INVALIDA
+    INT 21h
+    JMP INPUT
+VALIDA_JOGADA ENDP
+
+EXIBIR_TABULEIRO
+    MOV AH, 02h
+    MOV BH, 0
+    MOV DH, 3
+    MOV DL, 5
+    INT 10h
+
+    MOV DL, P1
+    MOV AH, 2
+    INT 21h
+
+    MOV AH,9
+    LEA DX, N1
+    INT 21h
+
+    MOV DL, P2
+    MOV AH, 2
+    INT 21h
+
+    MOV AH, 9
+    LEA DX, N1
+    INT 21h
+
+    MOV DL, P3
+    MOV AH, 2
+    INT 21h
+
+    MOV AH, 02h
+    MOV BH, 0
+    MOV DH, 4
+    MOV DL, 5
+    INT 21h
+
+    MOV AH, 9
+    LEA DX, L2
+    INT 21h
+
+    MOV AH, 02h
+    MOV BH, 0
+    MOV DH, 5
+    MOV DL, 5
+    INT 10h
+
+    MOV DL, P4
+    MOV AH, 2
+    INT 21h
+
+    MOV AH, 9
+    LEA DX, N1
+    INT 21h
+
+    MOV DL, P5
+    MOV AH, 2
+    INT 21h
+
+    MOV AH, 9
+    LEA DX, N1
+    INT 21h
+
     
 END MAIN
