@@ -159,7 +159,6 @@ INICIALIZACAO ENDP
 JOGO_LOOP PROC
 COMECA_JOGO:
     LIMPAR_TELA
-    CALL EXIBIR_TABULEIRO
 
 JOGO:
     MOV AL, MODO
@@ -174,6 +173,7 @@ JOGADOR2_VEZ:
     LEA DX, MSG_INSTRUCOES
     INT 21h
 
+<<<<<<< HEAD
     CALL INPUT
     JMP APOS_JOGADA
 
@@ -185,6 +185,15 @@ APOS_JOGADA:
     LIMPAR_TELA
     CALL EXIBIR_TABULEIRO
     CALL COND_VITO
+=======
+    CALL VALIDA_JOGADA
+    LIMPAR_TELA
+    ;CALL EXIBIR_TABULEIRO
+    ;CALL VENCER_COND
+    
+    ;CMP FIM, 49
+    JE FIM_JOGO
+>>>>>>> 0a96711621aeab28138b88959a7a7ca4a51f49ef
 
     MOV AL, DONE
     CMP AL, 1
@@ -208,4 +217,140 @@ FIM_JOGO_CHECK:
     JE EXIBI_EMPATE
 
     MOV AH, 9
+<<<<<<< HEAD
     LEA DX, MSG_VITORIA_JOGADOR1
+=======
+    LEA DX, MSG_EMPATE
+    INT 21h
+
+    ;JMP DENOVO
+
+MOSTRAR_VENCEDOR:
+    MOV AH, 9
+    LEA DX, MSG_VITORIA_JOGADOR1
+    INT 21h
+
+    MOV AH,9
+    LEA DX, MSG_VITORIA_JOGADOR2
+    INT 21h
+
+    MOV AH, 9
+    LEA DX, MSG_VITORIA_COMPUTADOR
+    INT 21h
+
+TROCA_JOGADOR:
+    MOV AH, 9
+    LEA DX, TENT
+    INT 21h
+
+    ;TECLA
+
+    CMP AL, 'n'
+    JE SAI_JOGO
+
+    CMP AL, 'N'
+    JE SAI_JOGO
+
+    CMP AL, 's'
+    JE REINICIA
+
+    CMP AL, 'S'
+    JE REINICIA
+
+    ;JMP DENOVO
+
+REINICIA:
+    CALL INICIALIZACAO
+    CALL JOGO_LOOP
+
+SAI_JOGO:
+    RET
+JOGO_LOOP ENDP
+
+VALIDA_JOGADA PROC
+    MOV AH, 1
+    INT 21h
+
+    MOV AH, 0
+    MOV DH, 32
+    CMP AL, '1'
+   ; JB INPUT
+    CMP AL, '9'
+    ;JA INPUT
+
+    MOV DH, AL
+    ;CALL POSICAO_VAZIA
+
+    CMP AL,'0'
+    JE INPUT_PROC
+    RET
+
+INPUT_PROC:
+    MOV AH, 9
+    LEA DX, MSG_POSICAO_INVALIDA
+    INT 21h
+   ; JMP INPUT
+VALIDA_JOGADA ENDP
+
+EXIBIR_TABULEIRO PROC
+    MOV AH, 02h
+    MOV BH, 0
+    MOV DH, 3
+    MOV DL, 5
+    INT 10h
+
+    MOV DL, P1
+    MOV AH, 2
+    INT 21h
+
+    MOV AH,9
+    LEA DX, N1
+    INT 21h
+
+    MOV DL, P2
+    MOV AH, 2
+    INT 21h
+
+    MOV AH, 9
+    LEA DX, N1
+    INT 21h
+
+    MOV DL, P3
+    MOV AH, 2
+    INT 21h
+
+    MOV AH, 02h
+    MOV BH, 0
+    MOV DH, 4
+    MOV DL, 5
+    INT 21h
+
+    MOV AH, 9
+    LEA DX, L2
+    INT 21h
+
+    MOV AH, 02h
+    MOV BH, 0
+    MOV DH, 5
+    MOV DL, 5
+    INT 10h
+
+    MOV DL, P4
+    MOV AH, 2
+    INT 21h
+
+    MOV AH, 9
+    LEA DX, N1
+    INT 21h
+
+    MOV DL, P5
+    MOV AH, 2
+    INT 21h
+
+    MOV AH, 9
+    LEA DX, N1
+    INT 21h
+
+EXIBIR_TABULEIRO ENDP 
+END MAIN
+>>>>>>> 0a96711621aeab28138b88959a7a7ca4a51f49ef
