@@ -27,16 +27,14 @@ include macros.inc
 
 ;------------------String importane usada ao decorrer do programa----------------------
     PQT DB 'Pressiona qualquer tecla para continuar...$'
+    FIM DB 0
 
 ;----------------Modo de Jogo------------------
     MODO_JOGO DB 0 ; Variável para armazenar o modo de jogo
 
-;----------------Nível de Díficuldade-----------------------
-    Nivel DB ''
-
 ;---------------Linhas da Tabela---------------
-    L1 DB ' |   |   $'
-    L2 DB '-------$'
+    L1 DB '   |   |   $'
+    L2 DB '-----------$'
     N1 DB ' | $'
 
 ;-----------------MARCAÇÃO ATUAL-----------------
@@ -68,16 +66,10 @@ include macros.inc
 MAIN PROC
     MOV AX, @DATA
     MOV DS, AX
+
+
     LIMPAR_TELA
 
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
-=======
-=======
->>>>>>> Stashed changes
-    LIMPAR_TELA
-
->>>>>>> Stashed changes
     CALL EXIBIR_REGRAS
     CALL INICIALIZACAO
     CALL JOGO_LOOP
@@ -127,8 +119,6 @@ EXIBIR_REGRAS PROC
     RET
 EXIBIR_REGRAS ENDP
 
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
 ESCOLHER_MODO PROC
     MOV AH, 9
     LEA DX, MSG_ESCOLHA_MOD
@@ -162,15 +152,15 @@ INICIALIZACAO PROC
     MOV JOGADASF, 0
     MOV DR, 0
 
-    MOV P1, 49
-    MOV P2, 50
-    MOV P3, 51
-    MOV P4, 52
-    MOV P5, 53
-    MOV P6, 54
-    MOV P7, 55
-    MOV P8, 56
-    MOV P9, 57
+    MOV P1, '1'
+    MOV P2, '2'
+    MOV P3, '3'
+    MOV P4, '4'
+    MOV P5, '5'
+    MOV P6, '6'
+    MOV P7, '7'
+    MOV P8, '8'
+    MOV P9, '9'
     RET
 INICIALIZACAO ENDP
 
@@ -211,14 +201,27 @@ FIM_JOGO:
 MOSTRAR_VENCEDOR:
     MOV AH, 9
     LEA DX, MSG
-END MAIN 
-=======
+JOGO_LOOP ENDP
+
 IMPRIMIR_TABELA PROC
-    
+; Posiciona o cursor 
+    MOV AH, 02h
+    MOV BH, 0
+    MOV DH, 3
+    MOV DL, 5
+    INT 21h
+
+; Linha 1 - Posições 1, 2, 3
+    MOV DL, P1
+    MOV AH, 2
+    INT 21h
+
+    MOV AH, 9
+    LEA DX, N1
+    INT 21h
+
+    MOV DL, P2
+    MOV AH, 2
+    INT 21h
+IMPRIMIR_TABELA ENDP
 END MAIN
->>>>>>> Stashed changes
-=======
-IMPRIMIR_TABELA PROC
-    
-END MAIN
->>>>>>> Stashed changes
