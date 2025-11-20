@@ -21,14 +21,9 @@ PULAR_LINHA MACRO
 ENDM
 
 LIMPAR_TELA MACRO 
-    MOV AX, 0600h ;
-    MOV BH, 07h
-    MOV CX, 0000h
+    MOV AX, 0600h     ;rolar a tela pra cima
+    MOV BH, 07h    ;atributo de mudar a cor(fundo preto e letra em branco)
+    MOV CX, 0000h      
     MOV DX, 184Fh
     INT 10h
-ENDM 
-
-ESPERAR_TECLA MACRO
-    MOV AH, 1
-    INT 21h
 ENDM 
