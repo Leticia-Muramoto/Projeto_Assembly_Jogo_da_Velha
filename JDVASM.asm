@@ -295,6 +295,17 @@ INPUT:
     JMP INPUT
 VALIDA_JOGADA ENDP
 
+EXIBIR_TABULEIRO PROC
+    MOV AH, 02h
+    MOV BH, 0
+    MOV DH, 3
+    MOV DL, 5
+    INT 10h
+
+    MOV DL, P1
+    MOV AH, 2
+    INT 21h
+
     MOV AH,9
     LEA DX, MSG_INVALID
     INT 21h
