@@ -14,21 +14,36 @@ POP_ALL MACRO
     POP AX
 ENDM
 
-PULAR_LINHA MACRO 
-    MOV AH,2
-    MOV DL,10
+PULAR_LINHA MACRO
+    MOV AH, 02h
+    MOV DL, 13      ; CR
+    INT 21h
+    MOV AH, 02h
+    MOV DL, 10      ; LF
     INT 21h
 ENDM
 
-LIMPAR_TELA MACRO 
-    MOV AX, 0600h ;
-    MOV BH, 07h
-    MOV CX, 0000h
-    MOV DX, 184Fh
+LIMPAR_TELA MACRO
+    MOV AH, 06h     
+    MOV AL, 00h     
+    MOV BH, 07h     
+    MOV CX, 0000h  
+    MOV DX, 184Fh   
     INT 10h
-ENDM 
+
+    MOV AH, 02h
+    MOV BH, 0
+    MOV DH, 0
+    MOV DL, 0
+    INT 10h
+ENDM
 
 ESPERAR_TECLA MACRO
-    MOV AH, 1
+    MOV AH, 08h
     INT 21h
-ENDM 
+ENDM
+
+TECLA MACRO
+    MOV AH, 08h
+    INT 21h
+ENDM
