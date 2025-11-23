@@ -1,19 +1,3 @@
-PUSH_ALL MACRO
-    PUSH AX
-    PUSH BX
-    PUSH CX
-    PUSH DX
-    PUSH SI
-ENDM
-
-POP_ALL MACRO 
-    POP SI
-    POP DX
-    POP CX
-    POP BX
-    POP AX
-ENDM
-
 PULAR_LINHA MACRO
     MOV AH, 02h
     MOV DL, 13      ; CR

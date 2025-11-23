@@ -191,7 +191,7 @@ OPCAO_INVALIDA:
     MOV DL, 25
 
     CALL POSICIONAR_CURSOR
-    LIMPAR_LINHA
+    CALL LIMPAR_LINHA
 
     JMP LER_OPCAO_DN        ;Tentar novamente
 LER_OPCAO ENDP
@@ -247,6 +247,33 @@ EXECUTAR_OPCAO4:
     INT 21h 
 PROCESSAR_OPCAO ENDP
 
+;-------------------------Lógica do Jogo da Velha---------------------------------------------------------------------------------------
+INICIAR_JOGO PROC 
+    CALL INICIALIZAR_TABULEIRO 
+
+JOGO_LOOP: 
+    LIMPAR_TELA 
+    CALL IMPRIPRIR_TABULEIRO
+    CALL VERIFICAR_FIM_JOGO
+    CMP VENCEDOR, 0 
+    JNE FIM_JOGO
+    CALL MOSTRAR_VEZ_JOGADOR 
+    CALL LER_JOGADA
+    CALL PROCESSAR_JOGADA
+    CALL ALTERNAR_JAGADOR 
+    JMP JOGO_LOOP
+
+FIM_JOGO: 
+    CALL MOSTRAR_RESULTADOS
+    CALL AGUARDAR_TECLA
+    RET 
+INICIAR_JOGO ENDP 
+
+INICIALIZAR_TABULEIRO PROC  
+;Reinicia tabuleiro para '1' a '9'
+    LEA SI, TABULEIRO_DATA
+
+
 ;------------------------Procedimentos Gerais----------------------------------------------------------------------------------------------
 EXIBIR_TELA PROC                                             
     LIMPAR_TELA
@@ -290,6 +317,20 @@ POSICIONAR_CURSOR proc
     pop ax
     ret
 POSICIONAR_CURSOR endp
+
+LIMPAR_LINHA PROC
+    PUSH CX
+    PUSH DX
+    MOV CX, 50
+LIMPAR_LOOP:
+    MOV AH, 2
+    MOV DL, ' '
+    INT 21h
+    LOOP LIMPAR_LOOP
+    POP DX
+    POP CX
+    RET
+LIMPAR_LINHA ENDP
 
 AGUARDAR_TECLA PROC
 ;Aguarda qualquer tecla (espera ação do usuário)
