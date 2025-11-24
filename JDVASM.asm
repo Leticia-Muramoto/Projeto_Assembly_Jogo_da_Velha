@@ -94,7 +94,7 @@ MAIN PROC
 
 MENU_PRINCIPAL:
     ; Loop principal do menu
-    LIMPAR_TELA        ; Limpa a tela
+    LIMPAR_TELA         ; Limpa a tela
     CALL EXIBIR_MENU_SIMPLES ; Exibe menu principal
     CALL LER_OPCAO          ; Lê opção do usuário
     CALL PROCESSAR_OPCAO    ; Executa opção escolhida
@@ -110,7 +110,7 @@ MAIN ENDP
 ; SAÍDA: Menu exibido na tela
 ; ---------------------------------------------------------
 EXIBIR_MENU_SIMPLES PROC
-    LIMPAR_TELA
+    LIMPAR_TELA 
     
     ; Título do menu (amarelo)
     MOV DH, 5
@@ -234,7 +234,7 @@ EXIBIR_MENU_SIMPLES ENDP
 ; SAÍDA: Regras exibidas na tela
 ; ---------------------------------------------------------
 EXIBIR_REGRAS_SIMPLES PROC
-    LIMPAR_TELA
+    LIMPAR_TELA 
     
     ; Título
     MOV DH, 3
@@ -446,7 +446,7 @@ OP3:
     RET
 OP4:
     ; Sai do programa
-    LIMPAR_TELA
+    LIMPAR_TELA 
     MOV DH, 12
     MOV DL, 35
     CALL POS_CURSOR
@@ -465,7 +465,7 @@ PROCESSAR_OPCAO ENDP
 ; SAÍDA: MODO_JOGO definido (1 ou 2)
 ; ---------------------------------------------------------
 SELECIONAR_MODO PROC
-    LIMPAR_TELA
+    LIMPAR_TELA 
     
     ; Exibe título
     MOV DH, 5
@@ -534,7 +534,7 @@ SELECIONAR_MODO ENDP
 ; SAÍDA: Informações exibidas na tela
 ; ---------------------------------------------------------
 EXIBIR_INFO_SIMPLES PROC
-    LIMPAR_TELA
+    LIMPAR_TELA 
     
     ; Título
     MOV DH, 5
@@ -665,7 +665,7 @@ INICIAR_JOGO PROC
 
 JOGO_LOOP: 
 ; Loop principal do jogo
-    LIMPAR_TELA 
+    LIMPAR_TELA  
     
     CALL IMPRIMIR_TAB    ; Mostra tabuleiro
     CALL VERIFICAR_FIM   ; Verifica se jogo acabou
@@ -1261,7 +1261,7 @@ OCUPADA:
     CALL AGUARDAR_TECLA
     
     ; Redesenha tela para nova tentativa
-    LIMPAR_TELA
+    LIMPAR_TELA 
     CALL IMPRIMIR_TAB
     CALL MOSTRAR_VEZ
     
@@ -1425,7 +1425,7 @@ VER_EMPATE ENDP
 ; SAÍDA: Mensagem de vitória ou empate
 ; ---------------------------------------------------------
 MOSTRAR_RESULTADO PROC
-    LIMPAR_TELA
+    LIMPAR_TELA 
     
     CALL IMPRIMIR_TAB    ; Mostra tabuleiro final colorido
     
