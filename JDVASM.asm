@@ -5,6 +5,7 @@ INCLUDE macros.INC
 .DATA
 ; ==================== SEÇÃO DE DADOS ====================
 
+<<<<<<< Updated upstream
 ; --------------- Strings do Sistema ---------------
 T_Principal DB 'Jogo da Velha$'           ; Título principal
 T_TABULEIRO DB 'Tabuleiro do Jogo$'       ; Título do tabuleiro
@@ -12,6 +13,10 @@ OPCAO       DB 'Opcao (1-4): $'           ; Mensagem para selecionar opção
 MSG_ERRO    DB 'Invalido! $'              ; Mensagem de erro genérica
 MSG_VOLTAR  DB 'Pressione qualquer tecla...$' ; Mensagem para voltar
 MSG_SAIR    DB 'Saindo...$'               ; Mensagem de saída
+=======
+;------------------Tabuleiro 3x3 (valores ASCII '1'..'9')------------------
+TABULEIRO DB 9 DUP(' ')
+>>>>>>> Stashed changes
 
 ; --------------- Mensagens do Jogo ---------------
 MSG_LINHA   DB 'Linha (1-3):$'            ; Solicita linha
@@ -22,6 +27,7 @@ MSG_EMPATE  DB 'Empate!$'                 ; Mensagem de empate
 MSG_POS_INV DB 'Invalida!$'               ; Posição inválida
 MSG_CPU_JOG DB 'CPU jogando...$'          ; Indica jogada da CPU
 
+<<<<<<< Updated upstream
 ; --------------- Modos de Jogo ---------------
 MSG_MODOS   DB 'Selecione o modo:$'       ; Título seleção de modo
 MSG_MODOPVP DB '1. Jogador vs Jogador$'   ; Modo Player vs Player
@@ -41,6 +47,25 @@ REGRAS_LINHA10 DB '   - Horizontal$'
 REGRAS_LINHA11 DB '   - Vertical$'
 REGRAS_LINHA12 DB '   - Diagonal$'
 REGRAS_LINHA13 DB '8. Empate se todas posicoes preenchidas$'
+=======
+;------------------Mensagens------------------
+MSG_TITLE    DB 'JOGO DA VELHA (ASCII) $'
+MSG_REGRA    DB 'Regras do Jogo da Velha$'
+MSG_ESCOLHA  DB 'Exitem 2 modos: 1-Jogador vs Jogador, 2-Jogador vs Computador$'
+MSG_INFO_DIFICULDADE DB '- No modo contra a CPU, ha tres niveis de dificuldade: Facil, Medio e Dificil. $'
+MSG_DIFICULDADE DB 'Escolha dificuldade do Computador: 1-Facil, 2-Medio, 3-Dificil$'
+REGRA1       DB '1. Jogadores revezarao turnos.$'
+REGRA2       DB '2. Jogador 1 (X) inicia.$'
+REGRA2_CPU   DB '2. Jogador (X) inicia, depois computador (O).$'
+REGRA3       DB '3. Alinhe tres simbolos horizontal, vertical ou diagonal.$'
+REGRA4       DB '4. Empate se todas posicoes preenchidas.$'
+REGRA5       DB '5. Boa sorte!$'
+
+MODEMSG      DB 'Escolha modo: 1 - 2 jogadores, 2 - vs COMPUTADOR: $'
+MSG_INSTRU   DB 'Digite o numero das linhas e as colunas para colocar X/O no tabuleiro:$'
+MSG_INVALIDA  DB 13,10,'Posicao invalida ou ocupada! Pressione qualquer tecla...$'
+MSG_OPCAO    DB 13,10,'Opcao invalida! Pressione qualquer tecla...$'
+>>>>>>> Stashed changes
 
 ; --------------- Strings para Informações ---------------
 INFO_NOME1 DB 'Julia T. Muramoto$'
@@ -48,8 +73,19 @@ INFO_RA1   DB 'RA: 25017890$'
 INFO_NOME2 DB 'Leticia M. Muramoto$'
 INFO_RA2   DB 'RA: 25009529$'
 
+<<<<<<< Updated upstream
 ; --------------- Elementos Visuais ---------------
 LINHA_SEPARADORA DB '---+---+---$'        ; Separador do tabuleiro
+=======
+TENT         DB 13,10,'Jogar novamente? (s/n): $'
+INER         DB 13,10,'Input errado! Pressione qualquer tecla... $'
+
+ENDL         DB 13,10,'$'         ; usado por INT 21h AH=9 para pular linha
+SEP          DB '- - -',13,10,'$' ; separador (terminado em $ para INT 21h AH=9)
+TMP DB ?        ; buffer temporário usado pela CPU ao testar jogadas
+SEP_BORDAS DB '---+---+---',13,10,'$'
+
+>>>>>>> Stashed changes
 
 ; --------------- Sistema de Cores ---------------
 COR_NORMAL    DB 07h  ; Cinza claro
@@ -78,12 +114,57 @@ TABULEIRO_DATA DB '1','2','3','4','5','6','7','8','9' ; Tabuleiro 3x3
 .CODE
 ; ==================== PROGRAMA PRINCIPAL ====================
 
+<<<<<<< Updated upstream
 ; ---------------------------------------------------------
 ; PROCEDIMENTO: MAIN
 ; DESCRIÇÃO: Ponto de entrada do programa, loop principal
 ; ENTRADA: Nenhuma
 ; SAÍDA: Nenhuma (executa até sair)
 ; ---------------------------------------------------------
+=======
+; =================================================================
+; AL = linha (0..2)
+; AH = coluna (0..2)
+; retorna BX = linha*3 + coluna
+CALC_INDEX PROC
+    PUSH_ALL
+    
+    MOV DL, AH      ; salvar coluna
+    XOR AH, AH      ; AH=0 para MUL
+    MOV DH, 3
+    MUL DH          ; AX = linha * 3
+    ADD AL, DL      ; AL = linha*3 + coluna
+    XOR AH, AH
+    MOV BX, AX
+    
+    POP_ALL
+    RET
+CALC_INDEX ENDP
+
+; =================================================================
+; PRINT_CHAR - imprime caractere em DL usando INT 21h AH=2
+; =================================================================
+PRINT_CHAR PROC
+    PUSH_ALL
+    MOV AH, 2
+    INT 21h
+    POP_ALL
+    RET
+PRINT_CHAR ENDP
+
+; =================================================================
+; PRINT_STRING - imprime string em DX terminada com '$' (INT 21h AH=9)
+; =================================================================
+PRINT_STRING PROC
+    PUSH_ALL
+    MOV AH, 9
+    INT 21h
+    POP_ALL
+    RET
+PRINT_STRING ENDP
+
+; -------------------------
+>>>>>>> Stashed changes
 MAIN PROC
     ; Inicializa segmentos de dados
     MOV AX, @DATA
@@ -109,6 +190,7 @@ MAIN ENDP
 ; ---------------------------------------------------------
 EXIBIR_MENU_SIMPLES PROC
     LIMPAR_TELA
+<<<<<<< Updated upstream
     
     ; Título do menu (amarelo)
     MOV DH, 5
@@ -222,6 +304,66 @@ EXIBIR_MENU_SIMPLES PROC
     MOV DL, 'R'
     CALL IMPRIMIR_CARACTERE
     
+=======
+    MOV AH,9
+    LEA DX, MSG_TITLE
+    INT 21h
+    PULAR_LINHA
+
+    MOV AH,9
+    LEA DX, MSG_REGRA
+    INT 21h
+    PULAR_LINHA
+
+    MOV AH,9
+    LEA DX, MSG_ESCOLHA
+    INT 21h
+    PULAR_LINHA
+
+    MOV AH,9
+    LEA DX, MSG_INFO_DIFICULDADE
+    INT 21h
+    PULAR_LINHA
+
+    MOV AH,9
+    LEA DX, REGRA1
+    INT 21h
+    PULAR_LINHA
+
+    ; Mostra regra correta baseada no modo
+    MOV AL, MODO
+    CMP AL, 2
+    JE SHOW_CPU_RULE
+    
+    MOV AH,9
+    LEA DX, REGRA2
+    INT 21h
+    PULAR_LINHA
+    JMP SHOW_OTHER_RULES
+    
+SHOW_CPU_RULE:
+    MOV AH,9
+    LEA DX, REGRA2_CPU
+    INT 21h
+    PULAR_LINHA
+
+SHOW_OTHER_RULES:
+    MOV AH,9
+    LEA DX, REGRA3
+    INT 21h
+    PULAR_LINHA
+
+    MOV AH,9
+    LEA DX, REGRA4
+    INT 21h
+    PULAR_LINHA
+
+    MOV AH,9
+    LEA DX, REGRA5
+    INT 21h
+
+    ESPERAR_TECLA
+>>>>>>> Stashed changes
     RET
 EXIBIR_MENU_SIMPLES ENDP
 
@@ -464,6 +606,7 @@ PROCESSAR_OPCAO ENDP
 ; ---------------------------------------------------------
 SELECIONAR_MODO PROC
     LIMPAR_TELA
+<<<<<<< Updated upstream
     
     ; Exibe título
     MOV DH, 5
@@ -611,9 +754,295 @@ DEFINIR_COR PROC
     MOV BL, AL      ; Cor em BL
     MOV CX, 1       ; Apenas 1 caractere
     INT 10h
+=======
+    MOV AH,9
+    LEA DX, MODEMSG
+    INT 21h
+
+SELECIONAR_LOOP:
+    TECLA
+    CMP AL,'1'
+    JE SET_MODE_1
+    CMP AL,'2'
+    JE SET_MODE_2
+
+    MOV AH,9
+    LEA DX, MSG_OPCAO
+    INT 21h
+    ESPERAR_TECLA
+    JMP SELECIONAR_LOOP
+
+SET_MODE_1:
+    MOV MODO,1
+    RET
+
+SET_MODE_2:
+    MOV MODO,2
+    RET
+SELECIONAR_MODO ENDP
+
+SELECIONAR_DIFICULDADES PROC
+    LIMPAR_TELA
+    MOV AH,9
+    LEA DX, MSG_DIFICULDADE
+    INT 21h
+    PULAR_LINHA
+
+DIF_LOOP:
+    TECLA
+    CMP AL,'1'
+    JE SET_FACIL
+    CMP AL,'2'
+    JE SET_MEDIO
+    CMP AL,'3'
+    JE SET_DIFICIL
+
+    MOV AH,9
+    LEA DX, MSG_OPCAO
+    INT 21h
+    ESPERAR_TECLA
+    JMP DIF_LOOP
+
+SET_FACIL:
+    MOV NIVEL,1
+    RET
+SET_MEDIO:
+    MOV NIVEL,2
+    RET
+SET_DIFICIL:
+    MOV NIVEL,3
+    RET
+SELECIONAR_DIFICULDADES ENDP
+
+; -------------------------
+INICIALIZACAO PROC
+    MOV JOGADOR,'1'
+    MOV ATUAL,'X'
+    MOV MOVES,0
+    MOV DONE,0
+    MOV DR,0
+
+    ; Inicializa tabuleiro com espaços vazios
+    MOV SI, 0
+    MOV CX, 9
+INILOP:
+    MOV [TABULEIRO + SI], ' '
+    INC SI
+    LOOP INILOP
+    RET
+INICIALIZACAO ENDP
+
+; -------------------------
+JOGO_LOOP PROC
+MAIN_LOOP:
+    LIMPAR_TELA
+    CALL EXIBIR_TABULEIRO
+
+        ; Verifica se o jogo acabou
+        MOV AL, DONE
+        CMP AL, 1
+        JNE SKIP_FIM_JOGO
+        JMP FIM_JOGO
+    SKIP_FIM_JOGO:
+        MOV AL, MODO
+        CMP AL,2
+        JNE JOGADOR1_VEZ
+        MOV AL, JOGADOR
+        CMP AL,'2'
+        JE CPU_VEZ
+
+JOGADOR1_VEZ:
+    MOV AH,9
+    LEA DX, MSG_INSTRU
+    INT 21h
+    CALL INPUT
+    JMP APOS_JOGADA
+
+CPU_VEZ:
+    CALL CPU_JOGADA
+
+APOS_JOGADA:
+    ; Checar vitória
+    CALL IS_WIN
+    CMP AL,1
+    JE FIM_VITORIA
+
+    ; Checar empate
+    MOV AL, MOVES
+    CMP AL, 9
+    JL CONTINUAR_JOGO
+    MOV DR,1
+    MOV DONE,1
+    JMP FIM_EMPATE
+
+CONTINUAR_JOGO:
+    CALL TROCA_JOGADOR
+    JMP MAIN_LOOP
+
+FIM_VITORIA:
+    MOV DONE,1
+    LIMPAR_TELA
+    CALL EXIBIR_TABULEIRO
+    CALL MOSTRAR_VENCEDOR
+    JMP PERGUNTA_REINICIAR
+
+FIM_EMPATE:
+    LIMPAR_TELA
+    CALL EXIBIR_TABULEIRO
+    MOV AH,9
+    LEA DX, MSG_EMPATE
+    INT 21h
+    JMP PERGUNTA_REINICIAR
+
+FIM_JOGO:
+    ; Já mostrou resultado, só pergunta reiniciar
+    JMP PERGUNTA_REINICIAR
+
+PERGUNTA_REINICIAR:
+    MOV AH,9
+    LEA DX, TENT
+    INT 21h
+    TECLA
+    CMP AL,'n'
+    JE SAI
+    CMP AL,'N'
+    JE SAI
+    CMP AL,'s'
+    JE REINICIA
+    CMP AL,'S'
+    JE REINICIA
+
+    MOV AH,9
+    LEA DX, INER
+    INT 21h
+    ESPERAR_TECLA
+    JMP PERGUNTA_REINICIAR
+
+REINICIA:
+    CALL INICIALIZACAO
+    JMP MAIN_LOOP
+
+SAI:
+    RET
+JOGO_LOOP ENDP
+
+; -------------------------
+INPUT PROC
+    ; ler linha
+LER_LINHA:
+    MOV AH,1
+    INT 21h
+    CMP AL,'1'
+    JB LER_LINHA
+    CMP AL,'3'
+    JA LER_LINHA
+    SUB AL,'1'      ; Converter para 0-2
+    MOV BL,AL       ; BL = linha (0..2)
+
+    ; ler coluna
+LER_COLUNA:
+    MOV AH,1
+    INT 21h
+    CMP AL,'1'
+    JB LER_COLUNA
+    CMP AL,'3'
+    JA LER_COLUNA
+    SUB AL,'1'      ; Converter para 0-2
+    MOV BH,AL       ; BH = coluna (0..2)
+
+    ; converter linha+coluna para índice
+    MOV AL,BL       ; linha
+    MOV AH,BH       ; coluna
+    CALL CALC_INDEX ; BX = índice linear
+
+    ; verificar se a casa está vazia
+    MOV AL,[TABULEIRO+BX]
+    CMP AL,' '      ; espaço é casa livre
+    JNE POS_OCUPADA
+    
+    ; jogar - CORREÇÃO: usar DL que contém ATUAL
+    MOV DL, ATUAL
+    MOV [TABULEIRO+BX], DL
+    INC MOVES
+    RET
+
+POS_OCUPADA:
+    MOV AH,9
+    LEA DX, MSG_INVALIDA
+    INT 21h
+    ESPERAR_TECLA
+    JMP INPUT
+INPUT ENDP
+
+; -------------------------
+EXIBIR_TABULEIRO PROC
+    ; linha 0
+    MOV AL,0
+    MOV AH,0
+    CALL PRINT_CELL
+    MOV DL,'|'
+    CALL PRINT_CHAR
+
+    MOV AL,0
+    MOV AH,1
+    CALL PRINT_CELL
+    MOV DL,'|'
+    CALL PRINT_CHAR
+
+    MOV AL,0
+    MOV AH,2
+    CALL PRINT_CELL
+    CALL NOVA_LINHA
+
+    ; separador
+    MOV DX, OFFSET SEP_BORDAS
+    CALL PRINT_STRING
+
+    ; linha 1
+    MOV AL,1
+    MOV AH,0
+    CALL PRINT_CELL
+    MOV DL,'|'
+    CALL PRINT_CHAR
+
+    MOV AL,1
+    MOV AH,1
+    CALL PRINT_CELL
+    MOV DL,'|'
+    CALL PRINT_CHAR
+
+    MOV AL,1
+    MOV AH,2
+    CALL PRINT_CELL
+    CALL NOVA_LINHA
+
+    ; separador
+    MOV DX, OFFSET SEP_BORDAS
+    CALL PRINT_STRING
+
+    ; linha 2
+    MOV AL,2
+    MOV AH,0
+    CALL PRINT_CELL
+    MOV DL,'|'
+    CALL PRINT_CHAR
+
+    MOV AL,2
+    MOV AH,1
+    CALL PRINT_CELL
+    MOV DL,'|'
+    CALL PRINT_CHAR
+
+    MOV AL,2
+    MOV AH,2
+    CALL PRINT_CELL
+    CALL NOVA_LINHA
+
+>>>>>>> Stashed changes
     RET
 DEFINIR_COR ENDP
 
+<<<<<<< Updated upstream
 ; ---------------------------------------------------------
 ; PROCEDIMENTO: IMPRIMIR_CARACTERE
 ; DESCRIÇÃO: Imprime caractere com cor
@@ -1461,5 +1890,313 @@ MOSTRAR_EMP:
 FIM_RESULT:
     RET 
 MOSTRAR_RESULTADO ENDP
+=======
+PRINT_CELL PROC
+    PUSH_ALL
+
+    ; linha = AL, coluna = AH
+    MOV BL, AL
+    MOV BH, AH
+
+    ; calcular índice
+    MOV AL, BL
+    MOV AH, BH
+    CALL CALC_INDEX   ; BX = índice linear
+
+    ; pegar o caractere
+    MOV DL, [TABULEIRO + BX]
+    CALL PRINT_CHAR
+
+    POP_ALL
+    RET
+PRINT_CELL ENDP
+
+NOVA_LINHA PROC
+    PUSH AX
+    LEA DX, ENDL
+    MOV AH,9
+    INT 21h
+    POP AX
+    RET
+NOVA_LINHA ENDP
+
+; -------------------------
+; IS_WIN
+; Retorna AL=1 se vitória, AL=0 caso contrário
+IS_WIN PROC
+    PUSH_ALL
+
+    MOV CX,8
+    LEA DI, COND_VIT
+
+CHECK_LOOP:
+    MOV BL, [DI]      ; índice A
+    XOR BH, BH
+    MOV AL, [TABULEIRO + BX]  ; valor A
+
+    CMP AL, ' '       ; Se espaço, não pode ser vitória
+    JE NEXT_PAT
+
+    MOV BL, [DI+1]    ; índice B
+    XOR BH, BH
+    CMP AL, [TABULEIRO + BX]  ; compara com valor B
+    JNE NEXT_PAT
+
+    MOV BL, [DI+2]    ; índice C
+    XOR BH, BH
+    CMP AL, [TABULEIRO + BX]  ; compara com valor C
+    JNE NEXT_PAT
+
+    ; Se chegou aqui, temos três iguais e não são espaços
+    MOV AL,1
+    JMP ISWIN_EXIT
+
+NEXT_PAT:
+    ADD DI,3
+    LOOP CHECK_LOOP
+
+    MOV AL,0
+
+ISWIN_EXIT:
+    POP_ALL
+    RET
+IS_WIN ENDP
+
+; -------------------------
+MOSTRAR_VENCEDOR PROC
+    MOV AL, JOGADOR
+    CMP AL,'1'
+    JE V1
+    
+    MOV AL, MODO
+    CMP AL,2
+    JE V_CPU
+    
+    ; jogador 2 humano
+    LEA DX, MSG_VIT2
+    MOV AH,9
+    INT 21h
+    RET
+
+V_CPU:
+    LEA DX, MSG_VIT_CPU
+    MOV AH,9
+    INT 21h
+    RET
+
+V1:
+    LEA DX, MSG_VIT1
+    MOV AH,9
+    INT 21h
+    RET
+MOSTRAR_VENCEDOR ENDP
+
+; -------------------------
+TROCA_JOGADOR PROC
+    MOV AL, JOGADOR
+    CMP AL,'1'
+    JE SET_2
+    MOV JOGADOR,'1'
+    MOV ATUAL,'X'
+    RET
+
+SET_2:
+    MOV JOGADOR,'2'
+    MOV ATUAL,'O'
+    RET
+TROCA_JOGADOR ENDP
+
+; -------------------------
+CPU_JOGADA PROC
+    PUSH_ALL
+
+    MOV DL, ATUAL  ; DL = símbolo CPU ('O')
+    MOV DH, 'X'    ; DH = símbolo humano ('X')
+
+    MOV AL, NIVEL
+    CMP AL, 1
+    JE CPU_FACIL
+    CMP AL, 2
+    JE CPU_MEDIO
+    JMP CPU_DIFICIL
+
+; ----------------- FÁCIL: primeiro espaço livre -----------------
+CPU_FACIL:
+    XOR SI, SI         ; SI = índice linear 0..8
+FAC_LOOP:
+    CMP SI, 9
+    JE FAC_NO_FREE     ; nenhum livre (não deve acontecer)
+    
+    MOV AL, [TABULEIRO + SI]
+    CMP AL, ' '
+    JNE FAC_NEXT
+    
+    ; Encontrou espaço livre - fazer jogada
+    MOV [TABULEIRO + SI], DL
+    INC MOVES
+    JMP CPU_EXIT_OK
+    
+FAC_NEXT:
+    INC SI
+    JMP FAC_LOOP
+
+; Saída local curta para evitar salto relativo longo
+FAC_NO_FREE:
+    ; Se não há espaços livres, marcar empate e encerrar jogo
+    MOV DR, 1
+    MOV DONE, 1
+    POP_ALL
+    RET
+
+; --------------- MÉDIO: tenta bloquear jogada do humano ---------------
+CPU_MEDIO:
+    ; Primeiro tenta bloquear
+    XOR SI, SI
+MED_LOOP:
+    CMP SI, 9
+    JE CPU_FACIL     ; fallback para fácil se nada encontrado
+    
+    MOV AL, [TABULEIRO + SI]
+    CMP AL, ' '
+    JNE MED_NEXT
+    
+    ; Testar se humano venceria aqui
+    MOV [TABULEIRO + SI], DH
+    CALL IS_WIN
+    CMP AL, 1
+    JE MED_DO_BLOCK
+    
+    ; Restaurar espaço
+    MOV [TABULEIRO + SI], ' '
+    
+MED_NEXT:
+    INC SI
+    JMP MED_LOOP
+
+MED_DO_BLOCK:
+    ; Bloquear colocando símbolo da CPU
+    MOV [TABULEIRO + SI], DL
+    INC MOVES
+    JMP CPU_EXIT_OK
+
+; ---------------- DIFÍCIL: tentar vencer -> bloquear -> centro -> corners/sides ----------------
+CPU_DIFICIL:
+    ; 1) Tentar vencer
+    XOR SI, SI
+TRY_WIN:
+    CMP SI, 9
+    JE TRY_BLOCK
+    
+    MOV AL, [TABULEIRO + SI]
+    CMP AL, ' '
+    JNE WIN_NEXT
+    
+    ; Testar vitória da CPU
+    MOV [TABULEIRO + SI], DL
+    CALL IS_WIN
+    CMP AL, 1
+    JE WIN_DO
+    
+    ; Restaurar
+    MOV [TABULEIRO + SI], ' '
+    
+WIN_NEXT:
+    INC SI
+    JMP TRY_WIN
+
+WIN_DO:
+    INC MOVES
+    JMP CPU_EXIT_OK
+
+; 2) Bloquear humano
+TRY_BLOCK:
+    XOR SI, SI
+TRY_BLOCK2:
+    CMP SI, 9
+    JE TRY_CENTER
+    
+    MOV AL, [TABULEIRO + SI]
+    CMP AL, ' '
+    JNE BLOCK_NEXT
+    
+    ; Testar bloqueio
+    MOV [TABULEIRO + SI], DH
+    CALL IS_WIN
+    CMP AL, 1
+    JE BLOCK_DO
+    
+    ; Restaurar
+    MOV [TABULEIRO + SI], ' '
+    
+BLOCK_NEXT:
+    INC SI
+    JMP TRY_BLOCK2
+
+BLOCK_DO:
+    MOV [TABULEIRO + SI], DL
+    INC MOVES
+    JMP CPU_EXIT_OK
+
+; 3) Pegar centro
+TRY_CENTER:
+    MOV AL, [TABULEIRO + 4]
+    CMP AL, ' '
+    JNE TRY_CORNERS
+    MOV [TABULEIRO + 4], DL
+    INC MOVES
+    JMP CPU_EXIT_OK
+
+; 4) Cantos livres
+TRY_CORNERS:
+    MOV SI, 0
+    CMP [TABULEIRO + SI], ' '
+    JE CORNER_DO
+    
+    MOV SI, 2
+    CMP [TABULEIRO + SI], ' '
+    JE CORNER_DO
+    
+    MOV SI, 6
+    CMP [TABULEIRO + SI], ' '
+    JE CORNER_DO
+    
+    MOV SI, 8
+    CMP [TABULEIRO + SI], ' '
+    JE CORNER_DO
+    JMP TRY_SIDES
+
+CORNER_DO:
+    MOV [TABULEIRO + SI], DL
+    INC MOVES
+    JMP CPU_EXIT_OK
+
+; 5) Lados livres
+TRY_SIDES:
+    MOV SI, 1
+    CMP [TABULEIRO + SI], ' '
+    JE SIDE_DO
+    
+    MOV SI, 3
+    CMP [TABULEIRO + SI], ' '
+    JE SIDE_DO
+    
+    MOV SI, 5
+    CMP [TABULEIRO + SI], ' '
+    JE SIDE_DO
+    
+    MOV SI, 7
+    CMP [TABULEIRO + SI], ' '
+    JE SIDE_DO
+    JMP CPU_FACIL  ; Fallback
+
+SIDE_DO:
+    MOV [TABULEIRO + SI], DL
+    INC MOVES
+
+CPU_EXIT_OK:
+    POP_ALL
+    RET
+CPU_JOGADA ENDP
+>>>>>>> Stashed changes
 
 END MAIN
