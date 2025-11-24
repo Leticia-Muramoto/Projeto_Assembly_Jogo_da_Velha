@@ -16,6 +16,9 @@ MSG_SAIR    DB 'Saindo...$'               ; Mensagem de saída
 =======
 ;------------------Tabuleiro 3x3 (valores ASCII '1'..'9')------------------
 TABULEIRO DB 9 DUP(' ')
+<<<<<<< Updated upstream
+>>>>>>> Stashed changes
+=======
 >>>>>>> Stashed changes
 
 ; --------------- Mensagens do Jogo ---------------
@@ -79,6 +82,15 @@ LINHA_SEPARADORA DB '---+---+---$'        ; Separador do tabuleiro
 =======
 TENT         DB 13,10,'Jogar novamente? (s/n): $'
 INER         DB 13,10,'Input errado! Pressione qualquer tecla... $'
+<<<<<<< Updated upstream
+=======
+
+ENDL         DB 13,10,'$'         ; usado por INT 21h AH=9 para pular linha
+SEP          DB '- - -',13,10,'$' ; separador (terminado em $ para INT 21h AH=9)
+TMP DB ?        ; buffer temporário usado pela CPU ao testar jogadas
+SEP_BORDAS DB '---+---+---',13,10,'$'
+
+>>>>>>> Stashed changes
 
 ENDL         DB 13,10,'$'         ; usado por INT 21h AH=9 para pular linha
 SEP          DB '- - -',13,10,'$' ; separador (terminado em $ para INT 21h AH=9)
@@ -163,6 +175,47 @@ PRINT_STRING PROC
     RET
 PRINT_STRING ENDP
 
+; =================================================================
+; AL = linha (0..2)
+; AH = coluna (0..2)
+; retorna BX = linha*3 + coluna
+CALC_INDEX PROC
+    PUSH_ALL
+    
+    MOV DL, AH      ; salvar coluna
+    XOR AH, AH      ; AH=0 para MUL
+    MOV DH, 3
+    MUL DH          ; AX = linha * 3
+    ADD AL, DL      ; AL = linha*3 + coluna
+    XOR AH, AH
+    MOV BX, AX
+    
+    POP_ALL
+    RET
+CALC_INDEX ENDP
+
+; =================================================================
+; PRINT_CHAR - imprime caractere em DL usando INT 21h AH=2
+; =================================================================
+PRINT_CHAR PROC
+    PUSH_ALL
+    MOV AH, 2
+    INT 21h
+    POP_ALL
+    RET
+PRINT_CHAR ENDP
+
+; =================================================================
+; PRINT_STRING - imprime string em DX terminada com '$' (INT 21h AH=9)
+; =================================================================
+PRINT_STRING PROC
+    PUSH_ALL
+    MOV AH, 9
+    INT 21h
+    POP_ALL
+    RET
+PRINT_STRING ENDP
+
 ; -------------------------
 >>>>>>> Stashed changes
 MAIN PROC
@@ -190,6 +243,7 @@ MAIN ENDP
 ; ---------------------------------------------------------
 EXIBIR_MENU_SIMPLES PROC
     LIMPAR_TELA
+<<<<<<< Updated upstream
 <<<<<<< Updated upstream
     
     ; Título do menu (amarelo)
@@ -305,6 +359,8 @@ EXIBIR_MENU_SIMPLES PROC
     CALL IMPRIMIR_CARACTERE
     
 =======
+=======
+>>>>>>> Stashed changes
     MOV AH,9
     LEA DX, MSG_TITLE
     INT 21h
@@ -363,6 +419,9 @@ SHOW_OTHER_RULES:
     INT 21h
 
     ESPERAR_TECLA
+<<<<<<< Updated upstream
+>>>>>>> Stashed changes
+=======
 >>>>>>> Stashed changes
     RET
 EXIBIR_MENU_SIMPLES ENDP
@@ -607,6 +666,7 @@ PROCESSAR_OPCAO ENDP
 SELECIONAR_MODO PROC
     LIMPAR_TELA
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
     
     ; Exibe título
     MOV DH, 5
@@ -755,6 +815,8 @@ DEFINIR_COR PROC
     MOV CX, 1       ; Apenas 1 caractere
     INT 10h
 =======
+=======
+>>>>>>> Stashed changes
     MOV AH,9
     LEA DX, MODEMSG
     INT 21h
@@ -1026,6 +1088,21 @@ EXIBIR_TABULEIRO PROC
     CALL PRINT_CELL
     MOV DL,'|'
     CALL PRINT_CHAR
+<<<<<<< Updated upstream
+
+    MOV AL,2
+    MOV AH,1
+    CALL PRINT_CELL
+    MOV DL,'|'
+    CALL PRINT_CHAR
+
+    MOV AL,2
+    MOV AH,2
+    CALL PRINT_CELL
+    CALL NOVA_LINHA
+
+>>>>>>> Stashed changes
+=======
 
     MOV AL,2
     MOV AH,1
@@ -1042,6 +1119,7 @@ EXIBIR_TABULEIRO PROC
     RET
 DEFINIR_COR ENDP
 
+<<<<<<< Updated upstream
 <<<<<<< Updated upstream
 ; ---------------------------------------------------------
 ; PROCEDIMENTO: IMPRIMIR_CARACTERE
@@ -1894,6 +1972,11 @@ MOSTRAR_RESULTADO ENDP
 PRINT_CELL PROC
     PUSH_ALL
 
+=======
+PRINT_CELL PROC
+    PUSH_ALL
+
+>>>>>>> Stashed changes
     ; linha = AL, coluna = AH
     MOV BL, AL
     MOV BH, AH
