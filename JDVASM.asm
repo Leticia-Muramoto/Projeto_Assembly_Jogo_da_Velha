@@ -73,7 +73,9 @@ OPCAO_ESCOL     DB ?        ; Opção escolhida no menu
 MODO_JOGO       DB 1        ; 1 = PvP, 2 = PvCPU
 
 ; --------------- Tabuleiro ---------------
-TABULEIRO_DATA DB '1','2','3','4','5','6','7','8','9' ; Tabuleiro 3x3
+TABULEIRO_DATA DB '1','2','3',
+               DB '4','5','6',
+               DB '7','8','9' ; Tabuleiro 3x3
 
 .CODE
 ; ==================== PROGRAMA PRINCIPAL ====================
