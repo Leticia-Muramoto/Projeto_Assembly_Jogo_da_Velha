@@ -1,3 +1,25 @@
+; ------------------------------------
+; MACROS PARA ASSEMBLY DOS 8086
+; ------------------------------------
+
+PUSH_ALL MACRO
+    PUSH AX
+    PUSH BX
+    PUSH CX
+    PUSH DX
+    PUSH SI
+    PUSH DI
+ENDM
+
+POP_ALL MACRO
+    POP DI
+    POP SI
+    POP DX
+    POP CX
+    POP BX
+    POP AX
+ENDM
+
 PULAR_LINHA MACRO
     MOV AH, 02h
     MOV DL, 13      ; CR
@@ -7,7 +29,7 @@ PULAR_LINHA MACRO
     INT 21h
 ENDM
 
-LIMPAR_TELA MACRO
+CLS MACRO
     MOV AH, 06h     
     MOV AL, 00h     
     MOV BH, 07h     
