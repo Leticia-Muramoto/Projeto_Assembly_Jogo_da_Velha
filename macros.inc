@@ -1,9 +1,4 @@
-; ---------------------------------------------------------
-; PROCEDIMENTO: LIMPAR_TELA
-; DESCRIÇÃO: Limpa toda a tela do console
-; ENTRADA: Nenhuma
-; SAÍDA: Tela limpa
-; ---------------------------------------------------------
+
 LIMPAR_TELA MACRO
 ; Usa interrupção de vídeo para rolar tela
     MOV AH, 0600h     ; AH=06 (scroll), AL=00 (linhas)  
