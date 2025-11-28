@@ -68,7 +68,16 @@ include macros.inc
 MAIN PROC
     MOV AX, @DATA
     MOV DS, AX
+<<<<<<< Updated upstream
     LIMPAR_TELA
+=======
+
+    LIMPAR_TELA
+    CALL EXIBIR_REGRAS
+    ;CALL IMPRIMIR_TABELA
+    ;CALL JOGO_LOOP
+    ;CALL INICIALIZACAO
+>>>>>>> Stashed changes
 
     CALL EXIBIR_REGRAS
     CALL INICIALIZACAO
